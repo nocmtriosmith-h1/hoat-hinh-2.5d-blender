@@ -30,6 +30,6 @@ Bộ này **chỉ có script**. Không kèm voice, nhân vật đã render hay k
 - `tools/fish_tts.py`: tạo giọng bằng API Fish Audio. Đặt key của bạn vào file `.env` (`FISH_API_KEY=...`), **đừng chia sẻ key**.
 
 ## Lưu ý
-- Đường dẫn trong script đang theo máy của mình (`D:\2.5D\...`). Bạn sửa lại cho khớp với máy của mình.
+- Đường dẫn tính tương đối từ thư mục `2.5D_scripts`. Thư mục studio ngoài bộ (`growkaz-stickman-studio`) và phông chữ đặt qua `STUDIO_DIR`, `FONT_DIR`, `FONT_BLACK`... trong file `.env` (chép từ `.env.example`); phông hệ thống Windows/Linux được tự tìm.
 - Phần nhạc nền và mix âm thanh của mình dùng một bộ công cụ riêng, không nằm trong gói này. Bạn có thể ghép voice với nhạc của mình bằng FFmpeg (`-filter_complex amix`).
 - Render ở 720p rồi phóng lên 1080p, cùng với render on twos, giúp máy yếu (card onboard) chạy nhanh gấp khoảng 4 lần.

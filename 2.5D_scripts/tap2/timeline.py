@@ -1,10 +1,12 @@
 """Episode 2 timeline: re-time the voice (breathing gaps before each step), shot table keyed to word indices.
 Run: python timeline.py   -> build/voice_rt.wav, build/timeline.json"""
-import json, os, subprocess
+import json, os, subprocess, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-STUDIO = os.path.join(HERE, '..', 'growkaz-stickman-studio', 'projects', 'tap2')
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from paths import STUDIO_DIR
+STUDIO = os.path.join(STUDIO_DIR, 'projects', 'tap2')
 BUILD = os.path.join(HERE, 'build')
 SR = 48000
 GAP = 0.45

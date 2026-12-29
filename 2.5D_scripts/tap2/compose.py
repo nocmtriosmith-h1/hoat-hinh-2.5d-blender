@@ -6,22 +6,22 @@ import json, math, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from paths import STUDIO_DIR, font_path
 BL = os.path.join(HERE, '..', 'blender')
 BUILD = os.path.join(HERE, 'build')
 TL = json.load(open(os.path.join(BUILD, 'timeline.json'), encoding='utf-8'))
 WORDS = TL['words']; DUR = TL['duration']
 SHOTS = TL['shots']; S = {s['id']: s for s in SHOTS}
-EP1W = json.load(open(os.path.join(HERE, '..', 'growkaz-stickman-studio', 'projects', 'tap2', 'timeline', 'words.json'), encoding='utf-8'))['words']
+EP1W = json.load(open(os.path.join(STUDIO_DIR, 'projects', 'tap2', 'timeline', 'words.json'), encoding='utf-8'))['words']
 W_, H_ = 1080, 1920
 FPS = 15
 
 # ------------------------------------------------------------------ style
-FD = 'C:/Windows/Fonts/'
 _fc = {}
 def font(name, size):
     k = (name, size)
-    if k not in _fc: _fc[k] = ImageFont.truetype(FD + {'black': 'seguibl.ttf', 'bold': 'segoeuib.ttf', 'semi': 'seguisb.ttf', 'reg': 'segoeui.ttf',
-                                                           'mono': 'consolab.ttf', 'monor': 'consola.ttf'}[name], size)
+    if k not in _fc: _fc[k] = ImageFont.truetype(font_path(name), size)
     return _fc[k]
 INK = (20, 16, 22); WHITE = (255, 255, 255); YEL = (255, 200, 42); RED = (224, 48, 42); GREEN = (70, 200, 110)
 BLUE = (90, 160, 255); PINK = (255, 110, 160); PANEL = (21, 22, 30); BAR = (34, 36, 46); DIM = (150, 155, 175)

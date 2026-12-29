@@ -1,6 +1,6 @@
 """Fish Audio text-to-speech for the 2.5D pipeline.
 
-Key, voice and model come from D:\\2.5D\\.env (FISH_API_KEY, FISH_VOICE_ID, FISH_MODEL) or the environment.
+Key, voice and model come from 2.5D_scripts/.env (FISH_API_KEY, FISH_VOICE_ID, FISH_MODEL) or the environment.
 Audio tags such as [excited] [laughing] [whispering] [break] go straight into the text.
 
   python tools/fish_tts.py "[excited] Xin chào!" -o vo-fish/hello.mp3
@@ -62,7 +62,7 @@ def main():
     ap.add_argument('--format', default='mp3'); ap.add_argument('--join', action='store_true'); ap.add_argument('--gap', type=float, default=0.25)
     a = ap.parse_args()
     key = os.environ.get('FISH_API_KEY')
-    if not key: sys.exit('FISH_API_KEY missing: add it to D:\\2.5D\\.env')
+    if not key: sys.exit(f'FISH_API_KEY missing: add it to {os.path.join(ROOT, ".env")}')
     if not a.voice: sys.exit('no voice: pass --voice <reference_id> or set FISH_VOICE_ID in .env')
     if a.file:
         lines = [l.strip() for l in open(a.file, encoding='utf-8') if l.strip() and not l.strip().startswith('#')]

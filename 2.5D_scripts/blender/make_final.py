@@ -3,7 +3,9 @@ badges, word-level captions (ASS), voice+music+SFX mix. Run: python make_final.p
 import json, os, subprocess, sys, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-STUDIO = os.path.join(HERE, '..', 'growkaz-stickman-studio', 'projects', 'vo-short')
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from paths import STUDIO_DIR, caption_font_name, ffmpeg_fontsdir, font_path
+STUDIO = os.path.join(STUDIO_DIR, 'projects', 'vo-short')
 WORDS = json.load(open(os.path.join(STUDIO, 'timeline', 'words.json'), encoding='utf-8'))['words']
 MIX = os.path.join(STUDIO, 'build', 'mix.wav')
 OUT = os.path.join(HERE, '..', 'Video_25D_Blender.mp4')
@@ -21,7 +23,7 @@ def captions(path):
         cur.append(i)
         if len(cur) >= 2 or w['word'].strip()[-1] in PUNCT: groups.append(cur); cur = []
     if cur: groups.append(cur)
-    head = """[Script Info]
+    head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
@@ -29,7 +31,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Segoe UI Black,104,&H00FFFFFF,&H00FFFFFF,&H00140F10,&H64000000,0,0,0,0,100,100,0,0,1,7,3,2,60,60,400,1
+Style: Cap,{caption_font_name()},104,&H00FFFFFF,&H00FFFFFF,&H00140F10,&H64000000,0,0,0,0,100,100,0,0,1,7,3,2,60,60,400,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -76,14 +78,14 @@ def filters(fontfile):
     f.append("[d1]null[d2]")
     # s20: TẬP 2 badge
     f.append(f"[d2]drawtext=fontfile='{ff}':text='TẬP 2':x=(w-text_w)/2:y=170:fontsize=84:fontcolor=white:box=1:boxcolor=0xE0302A:boxborderw=26:enable='between(t,29.62,34.1)'[d3]")
-    f.append("[d3]subtitles=captions.ass:fontsdir='C\\:/Windows/Fonts',fade=t=in:st=0:d=0.4,fade=t=out:st=33.3:d=0.8[vout]")
+    f.append(f"[d3]subtitles=captions.ass:fontsdir='{ffmpeg_fontsdir()}',fade=t=in:st=0:d=0.4,fade=t=out:st=33.3:d=0.8[vout]")
     return ';\n'.join(f)
 
 if __name__ == '__main__':
     os.chdir(HERE)
     captions('captions.ass')
     n = concat_list('frames.txt'); print('frames', n)
-    open('filters.txt', 'w', encoding='utf-8').write(filters('C:/Windows/Fonts/seguibl.ttf'))
+    open('filters.txt', 'w', encoding='utf-8').write(filters(font_path('black')))
     cmd = ['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', 'frames.txt', '-i', MIX,
            '-/filter_complex', 'filters.txt', '-map', '[vout]', '-map', '1:a', '-t', str(DUR),
            '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT]

@@ -37,7 +37,7 @@ blender -b blender/episode.blend --python blender/stills.py
 Mở `blender/renders/stills/`, bạn sẽ thấy 20 ảnh như hình đầu trang. Tới đây là bộ dựng đã chạy trên máy bạn.
 
 - Máy báo không có lệnh `blender`: gõ đường dẫn đầy đủ, ví dụ `"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b ...`.
-- Script gọi phông chữ của Windows. Dùng Mac hoặc Linux thì sửa các dòng `C:/Windows/Fonts/...` thành phông có trên máy.
+- Phông chữ tự tìm theo máy (Segoe UI/Consolas trên Windows, DejaVu/Liberation/Noto trên Linux). Máy không có các phông này thì đặt `FONT_DIR` hoặc `FONT_BLACK`... trong `2.5D_scripts/.env` (xem `.env.example`).
 - Blender làm máy nóng và chậm lúc dựng. Đừng mở nhiều cửa sổ Blender cùng lúc.
 
 ## Làm phim của bạn
@@ -60,7 +60,7 @@ Mở `blender/renders/stills/`, bạn sẽ thấy 20 ảnh như hình đầu tra
    Script đã đặt sẵn 15 hình mỗi giây. Lúc ghép, FFmpeg nhân đôi lên 30.
 8. **Ghép hình, tiếng, phụ đề:** xem `blender/make_final.py` (tập 1) và `tap2/make_final.py` (tập 2).
 
-Bước 8 và cả thư mục `tap2` còn trỏ tới thư mục riêng trên máy tác giả (`growkaz-stickman-studio/...`, nơi để `words.json` và file tiếng đã trộn). Phần này không có trong bộ, bạn phải sửa đường dẫn trước khi chạy. Mình mới chạy thử tới bước ảnh thử của tập 1 trên Blender 5.2; tập 2 chưa kiểm.
+Bước 8 và cả thư mục `tap2` cần thư mục studio riêng (`growkaz-stickman-studio/...`, nơi để `words.json` và file tiếng đã trộn), phần này không có trong bộ. Đặt `STUDIO_DIR` trong `2.5D_scripts/.env` trỏ tới thư mục đó trên máy bạn (xem `.env.example`); không đặt thì script tìm ở `2.5D_scripts/growkaz-stickman-studio`. Mình mới chạy thử tới bước ảnh thử của tập 1 trên Blender 5.2; tập 2 chưa kiểm.
 
 ## Dùng với AI
 

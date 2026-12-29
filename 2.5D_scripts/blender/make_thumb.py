@@ -1,9 +1,11 @@
 """Reel cover / thumbnail: hero still (frame 470, 48 samples) + headline. Run: python make_thumb.py"""
-import os
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from paths import font_path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FB = 'C:/Windows/Fonts/seguibl.ttf'
+FB = font_path('black')
 W, H = 1080, 1920
 YEL, RED, INK = (255, 200, 42), (224, 48, 42), (20, 15, 16)
 

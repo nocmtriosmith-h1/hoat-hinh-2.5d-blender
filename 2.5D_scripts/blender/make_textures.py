@@ -1,10 +1,12 @@
 """Flat textures used inside the 3D sets: night city through the window, rug, laptop UI, wall screen thumbnail,
 views graph, storyboard sketches. Run: python make_textures.py"""
-import os, random, math
+import os, random, math, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from paths import font_path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-HERE = os.path.dirname(__file__); OUT = os.path.join(HERE, 'tex'); CH = os.path.join(HERE, 'chars')
-FB = 'C:/Windows/Fonts/seguibl.ttf'; FS = 'C:/Windows/Fonts/segoeuib.ttf'; FM = 'C:/Windows/Fonts/consolab.ttf'
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'tex'); CH = os.path.join(HERE, 'chars')
+FB = font_path('black'); FS = font_path('bold'); FM = font_path('mono')
 def font(p, s):
     try: return ImageFont.truetype(p, s)
     except OSError: return ImageFont.truetype(FS, s)

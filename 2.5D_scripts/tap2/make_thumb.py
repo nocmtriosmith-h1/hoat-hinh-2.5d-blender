@@ -1,10 +1,12 @@
 """Episode 2 reel cover: hero still (b7b, camera gizmo pushing in on the host) + headline + tool checklist.
-Run: python make_thumb.py  -> D:\\2.5D\\Thumbnail_Tap2.jpg/.png"""
-import os
+Run: python make_thumb.py  -> ../Thumbnail_Tap2.jpg/.png"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from paths import font_path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FB = 'C:/Windows/Fonts/seguibl.ttf'
+FB = font_path('black')
 W, H = 1080, 1920
 YEL, RED, INK, GREEN = (255, 200, 42), (224, 48, 42), (20, 15, 16), (60, 190, 100)
 
